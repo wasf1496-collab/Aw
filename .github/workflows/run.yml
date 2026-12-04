@@ -1,0 +1,21 @@
+name: run
+on:
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y xvfb python3-tk python3-dev scrot
+      - run: pip install -r requirements.txt
+      - run: xvfb-run -a --server-args="-screen 0 1920x1080x24" python main.py
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result
+          path: tokens.txt
+
